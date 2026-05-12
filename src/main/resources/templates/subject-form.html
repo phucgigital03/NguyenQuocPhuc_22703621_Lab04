@@ -1,0 +1,26 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Subject Form</h2>
+
+<form th:action="@{/subjects/save}"
+      th:object="${subject}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    Name:
+    <input type="text" th:field="*{name}" required><br><br>
+
+    Credits:
+    <input type="number" th:field="*{credits}" required><br><br>
+
+    <button type="submit">Save</button>
+    <a th:href="@{/subjects}">
+        <button type="button">Back</button>
+    </a>
+
+</form>
+
+</body>
+</html>

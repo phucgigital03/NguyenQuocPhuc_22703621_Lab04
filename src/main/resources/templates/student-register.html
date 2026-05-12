@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Register Subjects</h2>
+
+<p>
+    Student:
+    <b th:text="${student.name}"></b>
+</p>
+
+<form th:action="@{/students/register}" method="post">
+
+    <input type="hidden" name="studentId"
+           th:value="${student.id}"/>
+
+    <div th:each="sub : ${subjects}">
+        <input type="checkbox"
+               name="subjectIds"
+               th:value="${sub.id}">
+        <span th:text="${sub.name}"></span>
+    </div>
+
+    <br>
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>
